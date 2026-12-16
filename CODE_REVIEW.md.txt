@@ -1,0 +1,53 @@
+# BankingSystem Code Review
+
+## Code Review Findings
+
+### 1. Unclear Variable Names
+**Issue:** The variable `a` does not clearly describe the amount being processed.
+
+**Recommendation:** Rename it to `amount` for better readability.
+
+### 2. Lack of Input Validation for Deposits
+**Issue:** The program accepts negative deposit amounts.
+
+**Recommendation:** Only accept amounts greater than zero.
+
+### 3. Lack of Input Validation for Withdrawals
+**Issue:** The program accepts negative withdrawal amounts.
+
+**Recommendation:** Reject negative and zero withdrawal amounts.
+
+### 4. Insufficient Balance Validation
+**Issue:** The program does not prevent withdrawals greater than the available balance.
+
+**Recommendation:** Check whether the requested withdrawal is less than or equal to the current balance.
+
+### 5. Lack of Input Error Handling
+**Issue:** The program does not properly handle nonnumeric input.
+
+**Recommendation:** Handle invalid input using appropriate exception handling.
+
+### 6. Inconsistent Code Formatting
+**Issue:** Code formatting and organization can be improved.
+
+**Recommendation:** Apply consistent indentation, spacing, and naming conventions.
+
+### 7. Publicly Accessible Account Data
+**Issue:** Account information is stored in static fields without proper encapsulation.
+
+**Recommendation:** Use private fields and controlled access through methods.
+
+### 8. Lack of Separation of Responsibilities
+**Issue:** The program combines menu interaction and banking operations in one class.
+
+**Recommendation:** Separate account operations from user interface logic.
+
+### 9. Lack of Automated Unit Tests
+**Issue:** There are no automated tests to verify the correctness of banking operations.
+
+**Recommendation:** Create unit tests for deposits, withdrawals, and balance calculations.
+
+### 10. Limited Menu Input Validation
+**Issue:** The program does not adequately handle invalid menu selections.
+
+**Recommendation:** Validate menu choices and display an appropriate error message.
